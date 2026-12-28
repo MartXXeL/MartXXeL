@@ -22,43 +22,30 @@
   "rows": [
     { "key": "estudio", "value": "Ingeniería Informática · Universidad de Deusto" },
     { "key": "uptime", "value": "en GitHub desde septiembre de 2024" },
-    { "key": "shell", "value": "python 3.12 · java · sql · bash" },
-    {
-      "key": "construyo",
-      "value": "Telescraperra",
-      "sub": "telethon + gemini vision + playwright/camoufox"
-    },
-    { "key": "me interesa", "value": "scraping · OSINT · seguridad ofensiva" }
+    { "key": "shell", "value": "python 3.12 · java · sql · bash" }
   ],
 
-  "_stack": "Las chapas, dibujadas por este repositorio en vez de pedidas a shields.io: un servidor externo aquí significa una fila de imágenes rotas el día que falle, que es exactamente lo que esta página evita. Solo hay tecnologías con rastro en algún repositorio; si añades una, añade también el proyecto donde la usaste. Algunos colores de marca (Django, SQLite, Flask, Thymeleaf) están aclarados respecto al oficial porque el original es casi negro y desaparece sobre fondo oscuro.",
-  "stack": [
-    { "name": "Java", "color": "#b07219" },
-    { "name": "Python", "color": "#3572A5" },
-    { "name": "C", "color": "#8f8f8f" },
-    { "name": "C++", "color": "#f34b7d" },
-    { "name": "SQL", "color": "#e38c00" },
-    { "name": "JavaScript", "color": "#f1e05a" },
-    { "name": "HTML", "color": "#e34c26" },
-    { "name": "CSS", "color": "#8b6bd6" },
-    { "name": "Bash", "color": "#89e051" },
-
-    { "name": "Spring Boot", "color": "#6DB33F" },
-    { "name": "Thymeleaf", "color": "#4a9c53" },
-    { "name": "Django", "color": "#3f9c74" },
-    { "name": "Flask", "color": "#9aa0a6" },
-    { "name": "Swing", "color": "#d08a2e" },
-    { "name": "Playwright", "color": "#2EAD33" },
-    { "name": "Pydantic", "color": "#E92063" },
-    { "name": "Telethon", "color": "#2CA5E0" },
-
-    { "name": "PostgreSQL", "color": "#4a86c5" },
-    { "name": "SQLite", "color": "#3ea6dd" },
-
-    { "name": "Git", "color": "#F05032" },
-    { "name": "GitHub Actions", "color": "#2088FF" },
-    { "name": "Linux", "color": "#FCC624" },
-    { "name": "Raspberry Pi", "color": "#C7365F" }
+  "_badges": "Etiquetas de shields.io con el logo de cada tecnología, guardadas en assets/badges/. Si cambias la lista, ejecuta `python scripts/fetch_badges.py`.",
+  "badges": [
+    {"name": "Java", "logo": "openjdk", "color": "ED8B00"},
+    {"name": "Python", "logo": "python", "color": "3776AB"},
+    {"name": "C", "logo": "c", "color": "5C6BC0"},
+    {"name": "C++", "logo": "cplusplus", "color": "00599C"},
+    {"name": "JavaScript", "logo": "javascript", "color": "F7DF1E", "logo_color": "black"},
+    {"name": "HTML5", "logo": "html5", "color": "E34F26"},
+    {"name": "CSS", "logo": "css", "color": "663399"},
+    {"name": "Bash", "logo": "gnubash", "color": "4EAA25"},
+    {"name": "Spring Boot", "logo": "springboot", "color": "6DB33F"},
+    {"name": "Thymeleaf", "logo": "thymeleaf", "color": "005F0F"},
+    {"name": "Django", "logo": "django", "color": "092E20"},
+    {"name": "Flask", "logo": "flask", "color": "3BABC3"},
+    {"name": "Pydantic", "logo": "pydantic", "color": "E92063"},
+    {"name": "PostgreSQL", "logo": "postgresql", "color": "4169E1"},
+    {"name": "SQLite", "logo": "sqlite", "color": "003B57"},
+    {"name": "Git", "logo": "git", "color": "F05032"},
+    {"name": "GitHub Actions", "logo": "githubactions", "color": "2088FF"},
+    {"name": "Linux", "logo": "linux", "color": "FCC624", "logo_color": "black"},
+    {"name": "Raspberry Pi", "logo": "raspberrypi", "color": "A22846"}
   ],
 
   "_contact": "Vacío a propósito: tu correo ya es público en el historial de commits, pero ponerlo aquí lo entrega además a cualquier scraper que recorra perfiles. Rellénalo solo si lo quieres.",
@@ -69,51 +56,15 @@
     "martxel.asteinza@opendeusto.es"
   ],
 
-  "_collaborations": "Proyectos de la carrera. `repo` tiene que ser owner/nombre exacto: de ahí salen en vivo tus commits, los de todo el equipo y las fechas. `stack` se escribe a mano a propósito — GitHub etiqueta el lenguaje por bytes y se equivoca (a Concesionario, que es un Django, lo llama «CSS» porque pesan más las hojas de estilo).",
-
-  "collaborations": [
-    {
-      "repo": "AnderBarandiaran/ProyectoProg3",
-      "course": "Programación III",
-      "stack": "java · swing · csv",
-      "what": "Catálogo de biblioteca de escritorio: búsqueda y ordenación de libros por género, base de usuarios en CSV y caché binaria por título."
-    },
-    {
-      "repo": "LanderGuirles/deustoSport",
-      "course": "Ingeniería del Software",
-      "stack": "java · spring boot · thymeleaf · postgresql",
-      "what": "Reservas de instalaciones deportivas en tres capas, con QR en las reservas confirmadas. Equipo de siete personas con metodología SCRUM."
-    },
-    {
-      "repo": "markelbugallo/DeustoShop",
-      "course": "Programación IV",
-      "stack": "c · c++ · sockets",
-      "what": "Tienda online con arquitectura cliente–servidor–administrador: dos aplicaciones independientes contra un servidor central que gestiona toda la comunicación."
-    },
-    {
-      "repo": "LanderGuirles/Concesionario",
-      "course": "Programación web",
-      "stack": "python · django · html/css",
-      "what": "Web de concesionario en Django: modelos, formularios, vistas y panel de administración."
-    },
-    {
-      "repo": "markelbugallo/rpi-access-control",
-      "course": "Sistemas empotrados",
-      "stack": "python · raspberry pi · gpio",
-      "what": "Control de acceso físico: autenticación por patrón rítmico sobre un solo botón, sensor PIR con filtro de falsos positivos y administración web remota."
-    },
-    {
-      "repo": "MartXXeL/EcoembesSD",
-      "course": "Diseño de Software",
-      "stack": "java · patrones de diseño",
-      "what": "Modelado del dominio de reciclaje de Ecoembes aplicando patrones en serio en lugar de por cumplir el enunciado."
-    },
-    {
-      "repo": "MartXXeL/Seguro-partes",
-      "course": "Proyecto propio",
-      "stack": "python · flask · sqlite",
-      "what": "PartesYa: apertura de partes de incidencia del hogar para una aseguradora, con formulario de cuatro pasos que adapta las preguntas al tipo de daño, adjunto de fotos y panel de perito con estados y notas."
-    }
+  "_language_repos": "Repositorios que cuentan para «Lenguajes por bytes», además de los tuyos públicos. Formato owner/nombre.",
+  "language_repos": [
+    "AnderBarandiaran/ProyectoProg3",
+    "LanderGuirles/deustoSport",
+    "markelbugallo/DeustoShop",
+    "LanderGuirles/Concesionario",
+    "markelbugallo/rpi-access-control",
+    "MartXXeL/EcoembesSD",
+    "MartXXeL/Seguro-partes"
   ],
 
   "projects": [
@@ -128,12 +79,6 @@
       "meta": "python · telethon · gemini · sqlite",
       "quoted": true,
       "what": "La primera parte de Telescraperra, y la única pública: escucha los grupos seleccionados y manda cada mensaje entero —texto, captura o ambos— al clasificador de visión, que decide él solo si hay un tip que todavía se puede jugar. Lo que encuentra lo guarda en SQLite y lo avisa por un bot de Telegram."
-    },
-    {
-      "name": "ActionPrufe",
-      "meta": "python · playwright · gemini · mit",
-      "what": "Librería que comprueba que cada acción de navegador hizo lo que pretendía. Compara el estado semántico de la página antes y después, y si el efecto no corresponde al elemento sobre el que se actuó, lo deshace y reintenta; si no puede deshacerlo, aborta en vez de seguir operando sobre una página que ya no es la que se creía.",
-      "why": "En una lista virtualizada, React recicla el nodo\nentre que lo localizas y lo clicas, así que el clic no\nda error y aun así añade otra cosa. Los healer agents reparan selectores rotos; esto persigue el fallo contrario, el que no rompe nada."
     }
   ]
 }

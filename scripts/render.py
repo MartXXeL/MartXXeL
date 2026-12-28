@@ -392,149 +392,20 @@ def wrap(text: str, width: int) -> list[str]:
         lines.append(line)
     return lines
 
-def uni(p: dict, content: dict) -> None:
-    entries = {e["repo"]: e for e in content.get("collaborations", [])}
-    rows = [c for c in p.get("collaborations", []) if c["repo"] in entries]
-    if not rows:
-        return
-
-    left_w, right_x = 560, 596
-    bar_w = W_FULL - right_x
-    desc_cols = int(left_w / (10.5 * 0.6))
-
-    body: list[str] = []
-    y = 24
-    for i, c in enumerate(rows):
-        meta = entries[c["repo"]]
-        share = c["mine"] / c["total"] if c["total"] else 0
-        delay = 0.2 + i * 0.1
-
-        body.append(f'<g class="rw" style="animation-delay:{delay:.2f}s">')
-        body.append(
-            f'<text class="nm" x="0" y="{y}">'
-            f'<tspan class="ow">{esc(c["owner"])}/</tspan>{esc(c["name"])}</text>'
-        )
-        body.append(f'<text class="st" x="0" y="{y + 16}">{esc(meta["stack"])}</text>')
-
-        for j, line in enumerate(wrap(meta["what"], desc_cols)[:2]):
-            body.append(f'<text class="ds" x="0" y="{y + 34 + j * 14}">{esc(line)}</text>')
-
-        body.append(
-            f'<rect class="tr" x="{right_x}" y="{y - 9}" width="{bar_w}" height="6" rx="3"/>'
-            f'<rect class="fl" x="{right_x}" y="{y - 9}" width="{max(bar_w * share, 3):.1f}" '
-            f'height="6" rx="3" style="animation-delay:{delay + 0.15:.2f}s"/>'
-        )
-        body.append(
-            f'<text class="num" x="{right_x}" y="{y + 12}">'
-            f'{c["mine"]} de {c["total"]} commits</text>'
-        )
-        body.append(
-            f'<text class="sub" x="{right_x}" y="{y + 28}">'
-            f'{c["people"]} personas · {human(c["from"])[-8:]} → {human(c["to"])[-8:]}</text>'
-        )
-        body.append("</g>")
-
-        if i < len(rows) - 1:
-            body.append(f'<line class="sep" x1="0" y1="{y + 56}" x2="{W_FULL}" y2="{y + 56}"/>')
-        y += 76
-
-    css = (
-        ".nm{font-size:13px;font-weight:700;fill:var(--ink)}"
-        ".ow{font-weight:400;fill:var(--faint)}"
-        ".st{font-size:10px;fill:var(--accent);letter-spacing:.03em}"
-        ".ds{font-size:10.5px;fill:var(--dim)}"
-        ".num{font-size:10.5px;font-weight:700;fill:var(--ink)}"
-        ".sub{font-size:9.5px;fill:var(--faint)}"
-        ".tr{fill:var(--rule)}.fl{fill:var(--accent)}"
-        ".sep{stroke:var(--rule);stroke-width:1}"
-        + anim(
-            "@keyframes rw{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"
-            "@keyframes gw{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
-            "@keyframes fade{from{opacity:0}to{opacity:.999}}"
-            f".rw{{animation:rw .55s cubic-bezier(.2,.7,.3,1);{PLAY_ONCE}}}"
-            f".fl{{transform-box:fill-box;transform-origin:left;"
-            f"animation:gw .6s cubic-bezier(.2,.8,.3,1);{PLAY_ONCE}}}"
-            f".sep{{animation:fade .6s .5s linear;{PLAY_ONCE}}}"
-        )
-    )
-    write(
-        "universidad.svg",
-        document(W_FULL, y - 12, "".join(body), css, ("ui", "ui-bold"),
-                 title="Proyectos de carrera y participación en cada uno"),
-    )
-
-def stack(content: dict) -> None:
-    items = content.get("stack", [])
-    if not items:
-        return
-
-    fs, dot, pad_x, gap_x, gap_y, ph = 11.5, 5, 11, 7, 9, 25
-    rows, line, x = [], [], 0.0
-    for it in items:
-        w = pad_x * 2 + dot + 7 + len(it["name"]) * fs * 0.6
-        if line and x + w > W_FULL:
-            rows.append(line)
-            line, x = [], 0.0
-        line.append((it, x, w))
-        x += w + gap_x
-    if line:
-        rows.append(line)
-
-    body, i = [], 0
-    for r, line in enumerate(rows):
-        used = sum(w for _, _, w in line) + gap_x * (len(line) - 1)
-        off = (W_FULL - used) / 2
-        y = r * (ph + gap_y)
-        for it, lx, w in line:
-            i += 1
-            cx = off + lx
-            body.append(
-                f'<g class="pl" style="animation-delay:{0.15 + i * 0.028:.3f}s">'
-                f'<rect x="{cx:.1f}" y="{y}" width="{w:.1f}" height="{ph}" rx="{ph / 2}" '
-                f'fill="{it["color"]}" fill-opacity=".10" stroke="{it["color"]}" '
-                f'stroke-opacity=".45"/>'
-                f'<circle cx="{cx + pad_x + dot / 2:.1f}" cy="{y + ph / 2}" r="{dot / 2}" '
-                f'fill="{it["color"]}"/>'
-                f'<text class="tx" x="{cx + pad_x + dot + 7:.1f}" y="{y + ph / 2 + 4}">'
-                f'{esc(it["name"])}</text></g>'
-            )
-
-    css = (
-        f".tx{{font-size:{fs}px;fill:var(--ink)}}"
-        + anim(
-            "@keyframes pl{from{opacity:0;transform:translateY(5px) scale(.94)}"
-            "to{opacity:1;transform:none}}"
-            f".pl{{transform-box:fill-box;transform-origin:center;"
-            f"animation:pl .45s cubic-bezier(.2,.8,.3,1.1);{PLAY_ONCE}}}"
-        )
-    )
-    h = len(rows) * (ph + gap_y) - gap_y
-    write(
-        "stack.svg",
-        document(W_FULL, h, "".join(body), css, ("ui",),
-                 title="Tecnologías: " + ", ".join(i["name"] for i in items)),
-    )
-
-
 def main() -> int:
     if not DATA.exists():
         print("  data/profile.json missing -- run scripts/github_data.py first", file=sys.stderr)
         return 1
     p = json.loads(DATA.read_text(encoding="utf-8"))
-    content = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 
     heatmap(p)
     stats(p)
     rhythm(p)
     langs(p)
-    uni(p, content)
-    stack(content)
 
-    n = len(p.get("collaborations", []))
     heading("stats", "stats", "generadas por este repo, cada noche")
     heading("year", "year", f'{p["window"]["from"]} → {p["window"]["to"]}')
     heading("work", "work", "lo que estoy construyendo")
-    heading("universidad", "universidad", f"{n} proyectos" if n else "Deusto")
     heading("how", "how", "cómo se dibuja esta página")
     return 0
 

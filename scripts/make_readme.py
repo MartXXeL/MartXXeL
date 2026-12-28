@@ -82,8 +82,13 @@ def build(c: dict, p: dict) -> str:
         f'{img("portrait.svg", intrinsic_width("portrait.svg"), c["portrait_alt"])}\n</div>'
     )
     out.append(img("card.svg", W_FULL, f"Ficha de {c['name']}"))
-    if (ROOT / "stack.svg").exists():
-        out.append(img("stack.svg", W_FULL, "Tecnologías con las que he trabajado"))
+    if c.get("badges"):
+        tags = "\n".join(
+            f'  {img(src, intrinsic_width(src), b["name"])}'
+            for b in c["badges"]
+            for src in [f'assets/badges/{b["logo"]}.svg']
+        )
+        out.append(f'<div align="center">\n{tags}\n</div>')
 
     out.append(section("stats", "stats"))
     out.append(
@@ -111,10 +116,6 @@ def build(c: dict, p: dict) -> str:
         if proj.get("why"):
             block += ["", quote(proj["why"])]
         out.append("\n".join(block))
-
-    if p.get("collaborations"):
-        out.append(section("universidad", "universidad"))
-        out.append(img("universidad.svg", W_FULL, "Proyectos de carrera y participación en cada uno"))
 
     out.append(section("how", "how"))
     out.append(

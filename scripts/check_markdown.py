@@ -35,7 +35,7 @@ def main() -> int:
 
     src_in = re.findall(r'<img[^>]+src="\./([^"]+)"', md)
     src_out = re.findall(r"<img[^>]+src=\"[^\"]*?([^/\"]+\.svg)\"", html)
-    missing = [s for s in src_in if s not in src_out]
+    missing = [s for s in src_in if s.rsplit("/", 1)[-1] not in src_out]
     if missing:
         problems.append(f"imágenes que no sobrevivieron: {missing}")
 

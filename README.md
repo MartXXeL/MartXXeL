@@ -8,7 +8,27 @@
 
 <img src="./card.svg" width="860" alt="Ficha de Martxel Asteinza">
 
-<img src="./stack.svg" width="860" alt="Tecnologías con las que he trabajado">
+<div align="center">
+  <img src="./assets/badges/openjdk.svg" width="77" alt="Java">
+  <img src="./assets/badges/python.svg" width="97" alt="Python">
+  <img src="./assets/badges/c.svg" width="52" alt="C">
+  <img src="./assets/badges/cplusplus.svg" width="71" alt="C++">
+  <img src="./assets/badges/javascript.svg" width="126" alt="JavaScript">
+  <img src="./assets/badges/html5.svg" width="88" alt="HTML5">
+  <img src="./assets/badges/css.svg" width="68" alt="CSS">
+  <img src="./assets/badges/gnubash.svg" width="79" alt="Bash">
+  <img src="./assets/badges/springboot.svg" width="136" alt="Spring Boot">
+  <img src="./assets/badges/thymeleaf.svg" width="121" alt="Thymeleaf">
+  <img src="./assets/badges/django.svg" width="97" alt="Django">
+  <img src="./assets/badges/flask.svg" width="85" alt="Flask">
+  <img src="./assets/badges/pydantic.svg" width="112" alt="Pydantic">
+  <img src="./assets/badges/postgresql.svg" width="130" alt="PostgreSQL">
+  <img src="./assets/badges/sqlite.svg" width="92" alt="SQLite">
+  <img src="./assets/badges/git.svg" width="67" alt="Git">
+  <img src="./assets/badges/githubactions.svg" width="160" alt="GitHub Actions">
+  <img src="./assets/badges/linux.svg" width="86" alt="Linux">
+  <img src="./assets/badges/raspberrypi.svg" width="142" alt="Raspberry Pi">
+</div>
 
 <img src="./h-stats.svg" width="860" alt="stats">
 
@@ -43,23 +63,6 @@ deja esperando un clic humano.
 > clasificador de visión, que decide él solo si hay un tip que todavía se<br>
 > puede jugar. Lo que encuentra lo guarda en SQLite y lo avisa por un bot de<br>
 > Telegram.
-
-**ActionPrufe** &nbsp;<sub>python · playwright · gemini · mit</sub>
-
-Librería que comprueba que cada acción de navegador hizo lo que pretendía.<br>
-Compara el estado semántico de la página antes y después, y si el efecto no<br>
-corresponde al elemento sobre el que se actuó, lo deshace y reintenta; si no<br>
-puede deshacerlo, aborta en vez de seguir operando sobre una página que ya<br>
-no es la que se creía.
-
-> En una lista virtualizada, React recicla el nodo<br>
-> entre que lo localizas y lo clicas, así que el clic no<br>
-> da error y aun así añade otra cosa. Los healer agents reparan selectores<br>
-> rotos; esto persigue el fallo contrario, el que no rompe nada.
-
-<img src="./h-universidad.svg" width="860" alt="universidad">
-
-<img src="./universidad.svg" width="860" alt="Proyectos de carrera y participación en cada uno">
 
 <img src="./h-how.svg" width="860" alt="how">
 

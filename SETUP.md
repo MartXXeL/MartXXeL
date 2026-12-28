@@ -71,26 +71,30 @@ que un día falla por la publicación de otro.
 ### El texto
 
 Todo el texto escrito vive en [`content.json`](content.json): la ficha de
-identidad, el eslogan, los proyectos de carrera y sus descripciones. Edítalo y:
+identidad, el eslogan, las etiquetas y los proyectos. Edítalo y:
 
 ```bash
 python scripts/build.py --offline
 ```
 
-### Los proyectos de carrera
+### Las etiquetas de tecnologías
 
-La lista está en `collaborations`, dentro de `content.json`. De cada uno se
-escriben a mano el `stack` y la descripción; los commits, las fechas y los
-lenguajes salen solos del historial de git.
+La lista está en `badges`, dentro de `content.json`. Son etiquetas de shields.io
+guardadas en `assets/badges/`; al cambiar la lista hay que volver a bajarlas:
 
-Se leen de git y no de la API de GitHub por tres razones concretas:
+```bash
+python scripts/fetch_badges.py
+```
+
+### Los lenguajes
+
+Cuentan tus repositorios públicos y los de `language_repos`, dentro de
+`content.json`. Los bytes salen solos del historial de git.
+
+Se leen de git y no de la API de GitHub por dos razones concretas:
 
 - La API sin token da 60 peticiones a la hora, y a tres por repositorio se
-  agotaban a mitad de ejecución, dejando proyectos fuera de la página.
-- `pushed_at` no es «cuándo se trabajó en esto». Añadir un README a un trabajo
-  de 2024 lo mueve a hoy, y la página pasaba a afirmar que el proyecto duró dos
-  años más de lo que duró. Por eso el rango ignora los commits que solo tocan
-  documentación.
+  agotaban a mitad de ejecución, dejando repositorios sin contar.
 - Los nombres de los contribuidores no son personas: la misma persona aparece
   como «Markel Bugallo» y «Markel Bugallo Gonzalez». Se agrupa por correo, y por
   eso hay una lista `identities` en `content.json` — si alguna vez firmaste con
@@ -221,6 +225,7 @@ dibujarse y se congele.
 | `scripts/make_portrait.py` | Foto prepocesada → retrato ASCII animado. |
 | `scripts/prep_photo.py` | Detecta la cara, recorta, quita fondo, sube contraste. |
 | `scripts/build_fonts.py` | Corta JetBrains Mono en tres porciones woff2. |
+| `scripts/fetch_badges.py` | Descarga las etiquetas de shields.io a `assets/badges/`. |
 | `scripts/check_markdown.py` | Verifica el marcado contra el sanitizador real. |
 | `scripts/preview.py` | Capturas en tema claro y oscuro. |
 | `scripts/build.py` | Ejecuta todo lo anterior en orden. |

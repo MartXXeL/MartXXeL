@@ -265,11 +265,11 @@ def _assemble(**kw) -> dict:
         "repos": kw["repos"],
     }
 
-def survey_repos(content: dict, owned: list[dict]) -> tuple[list[dict], list[dict]]:
+def survey_repos(content: dict, owned: list[dict]) -> list[dict]:
     import repo_stats
 
     identities = {e.lower() for e in content.get("identities", [])}
-    listed = [e["repo"] for e in content.get("collaborations", [])]
+    listed = content.get("language_repos", [])
     extra = [r["name"] for r in owned]
 
     seen: set[str] = set()
@@ -279,13 +279,11 @@ def survey_repos(content: dict, owned: list[dict]) -> tuple[list[dict], list[dic
             seen.add(full)
             order.append(full)
 
-    collabs, lang_bytes, lang_repos = [], {}, {}
+    lang_bytes, lang_repos = {}, {}
     for full in order:
         s = repo_stats.survey(full, identities)
         if s is None:
             continue
-        if s["repo"] in listed:
-            collabs.append({k: v for k, v in s.items() if k != "languages"})
         if s["mine"] == 0:
             continue
         for name, size in s["languages"].items():
@@ -303,8 +301,7 @@ def survey_repos(content: dict, owned: list[dict]) -> tuple[list[dict], list[dic
         }
         for n, b in sorted(lang_bytes.items(), key=lambda kv: -kv[1])
     ]
-    collabs.sort(key=lambda c: listed.index(c["repo"]))
-    return collabs, languages
+    return languages
 
 def collect(login: str, token: str | None) -> dict:
     if token:
@@ -330,8 +327,8 @@ def main() -> int:
     content = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
     content["login"] = login
 
-    collabs, languages = survey_repos(content, profile["repos"])
-    profile["collaborations"] = collabs
+    languages = survey_repos(content, profile["repos"])
+    profile.pop("collaborations", None)
     if languages:
         profile["languages"] = languages
 
